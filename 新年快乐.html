@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes"/>
+  <title>致我生命中的你们 · 2026 祝福信</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background: #d9c8a9;
+      font-family: 'Georgia', 'KaiTi', '楷体', 'Microsoft YaHei', serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 950px;
+      min-height: 700px;
+      background: transparent;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: box-shadow 0.3s;
+    }
+
+    .envelope {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #f4e4c1;
+      background-image: url('envelope-bg.jpg');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 16px;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.1), 0 5px 15px rgba(0,0,0,0.2);
+      transition: opacity 0.6s ease-in-out, transform 0.5s ease;
+      z-index: 20;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .envelope::before {
+      content: "✉️";
+      font-size: 80px;
+      opacity: 0.8;
+      margin-bottom: 15px;
+      filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.2));
+    }
+
+    .envelope h2 {
+      font-size: 32px;
+      color: #4a3729;
+      text-shadow: 0 2px 4px rgba(255,255,240,0.8);
+      letter-spacing: 4px;
+      margin-bottom: 10px;
+      font-weight: normal;
+    }
+
+    .envelope p {
+      font-size: 18px;
+      color: #5e4b3a;
+      background: rgba(255, 250, 240, 0.5);
+      padding: 8px 20px;
+      border-radius: 40px;
+      backdrop-filter: blur(2px);
+    }
+
+    .envelope.hidden {
+      opacity: 0;
+      transform: scale(0.9) translateY(-20px);
+      pointer-events: none;
+    }
+
+    .letter {
+      width: 100%;
+      height: 100%;
+      background: #fff9ef;
+      background-image: url('letter-bg.jpg');
+      background-size: cover;
+      background-position: center;
+      padding: 45px 40px;
+      border-radius: 16px;
+      box-shadow: inset 0 0 30px rgba(0,0,0,0.05);
+      overflow-y: auto;
+      font-size: 18px;
+      line-height: 1.8;
+      color: #2e241b;
+      max-height: 90vh;
+      scroll-behavior: smooth;
+
+      &::-webkit-scrollbar {
+        width: 14px;
+      }
+      &::-webkit-scrollbar-track {
+        background: #f0e4d0;
+        border-radius: 10px;
+        margin: 8px;
+      }
+      &::-webkit-scrollbar-thumb {
+        background: #c0a883;
+        border-radius: 10px;
+        border: 2px solid #f0e4d0;
+      }
+      &::-webkit-scrollbar-thumb:hover {
+        background: #a58d6e;
+      }
+      scrollbar-width: thin;
+      scrollbar-color: #c0a883 #f0e4d0;
+    }
+
+    .letter-content {
+      max-width: 750px;
+      margin: 0 auto;
+      font-family: 'Georgia', 'KaiTi', '楷体', serif;
+    }
+
+    .line {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 1s forwards;
+      margin: 1.2em 0;
+      text-indent: 2em;
+    }
+
+    .line.no-indent {
+      text-indent: 0;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .letter h1 {
+      font-size: 38px;
+      text-align: center;
+      margin-bottom: 15px;
+      font-weight: normal;
+      letter-spacing: 2px;
+      color: #3e2c1c;
+      border-bottom: 1px dashed #c0a883;
+      padding-bottom: 20px;
+    }
+
+    .letter .greeting {
+      font-size: 24px;
+      margin: 25px 0 15px;
+      text-indent: 0;
+    }
+
+    .letter .signature {
+      text-align: right;
+      margin-top: 40px;
+      font-style: italic;
+      font-size: 22px;
+      border-top: 1px dashed #c0a883;
+      padding-top: 30px;
+      text-indent: 0;
+    }
+
+    .letter .signature div {
+      margin-top: 8px;
+      font-size: 26px;
+      font-family: 'cursive', 'KaiTi';
+    }
+
+    .hint {
+      position: fixed;
+      bottom: 15px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      color: #7a6a5a;
+      font-size: 14px;
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    .no-image-bg {
+      background-color: #f4e4c1 !important;
+    }
+
+    @media screen and (max-width: 600px) {
+      body { padding: 8px; }
+      .card { min-height: 600px; border-radius: 12px; }
+      .envelope { padding: 20px; }
+      .envelope::before { font-size: 60px; margin-bottom: 10px; }
+      .envelope h2 { font-size: 26px; letter-spacing: 2px; }
+      .envelope p { font-size: 16px; padding: 6px 16px; }
+      .letter { padding: 25px 20px; font-size: 16px; line-height: 1.6; }
+      .letter-content { max-width: 100%; }
+      .letter h1 { font-size: 28px; padding-bottom: 15px; margin-bottom: 10px; }
+      .letter .greeting { font-size: 20px; margin: 15px 0 10px; }
+      .letter .signature { font-size: 18px; margin-top: 30px; padding-top: 20px; }
+      .letter .signature div { font-size: 22px; }
+      .line { margin: 1em 0; }
+      .letter::-webkit-scrollbar { width: 8px; }
+    }
+
+    @media screen and (max-width: 400px) {
+      .envelope h2 { font-size: 22px; }
+      .envelope::before { font-size: 50px; }
+      .letter h1 { font-size: 24px; }
+      .letter .greeting { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+<div class="card" id="card">
+  <div class="envelope" id="envelope">
+    <h2>TO：我生命中的你们</h2>
+    <p>点击打开  ✧ 2026 的信</p>
+  </div>
+  <div class="letter" id="letter"></div>
+</div>
+<div class="hint">点击信封开启 · 逐段浮出 · 双击卡片可重新看到信封</div>
+
+<script>
+  (function() {
+    const envelope = document.getElementById('envelope');
+    const card = document.getElementById('card');
+    const letter = document.getElementById('letter');
+
+    // 润色后的祝福信内容
+    function getLetterHTML() {
+      return `
+        <div class="letter-content">
+          <h1>💌 致我生命中的你们</h1>
+          <div class="greeting line">亲爱的朋友：</div>
+
+          <p class="line">提笔写这封信时，脑海里闪过无数画面——那些一起笑过、累过、沉默过，又彼此支撑过的瞬间。</p>
+          <p class="line">这一年，有人陪我彻夜长谈，有人与我并肩作战，有人虽不常联系却始终在心底，也有人刚刚走进我的世界。每一种遇见，都是时光温柔的馈赠。</p>
+
+          <p class="line no-indent" style="font-weight:bold; margin-top:30px;">🌟 谢谢你，随时听我唠叨的你</p>
+          <p class="line">那些闲来无事的瞎聊、深夜突然的emo、一句随口的“在干嘛”，都是日常里最踏实的光。还记得我们一起吐槽导师、一起追剧到凌晨、一起分享耳机里的歌吗？还有那些我还没开口，你就懂了的时刻。你总说：“没事，我在。”这句话，比任何咖啡都提神，比任何大道理都管用。</p>
+          <p class="line">你是我精神的锚点，是我情绪的容器。是你让我知道——无论何时回头，你都在。新的一年，愿我们继续无话不谈，继续做彼此最安心的后盾。愿你的快乐比我多一点，烦恼比我少一点。如果哪天你需要，我也会像你对我那样，稳稳地站在你身边。</p>
+
+          <p class="line no-indent" style="font-weight:bold; margin-top:30px;">⚔️ 谢谢你，和我一起奋斗的你</p>
+          <p class="line">图书馆的闭馆音乐、深夜的咖啡、互相打气的消息……那些一起熬过的夜、刷过的题、赶过的DDL，都成了青春里最燃的勋章。谢谢你在我焦虑时陪我复盘，在我崩溃时递来力量，在我想要放弃时轻轻推我一把。</p>
+          <p class="line">因为有你在，再难的路也不孤单；因为知道你在对面亮着灯，我才敢继续往前走。2026，愿我们继续并肩前行，哪怕各自忙碌，也要顶峰相见。愿你的实验一次就跑通，愿你的论文顺利接收，愿你的工作顺心，头发茂密，想要的都拥有，想去的都抵达。愿你所有的努力，都被时光温柔回馈。</p>
+
+          <p class="line no-indent" style="font-weight:bold; margin-top:30px;">🍜 谢谢你，一起干饭、一起玩耍的你</p>
+          <p class="line">吃遍学校周边的小店，深夜撸串配啤酒，打球、打游戏、压马路、拍傻照……是你让忙碌的日子有了烟火气和笑声。那些“走啊，吃饭去”的日常，那些“今天不学了，出去玩”的冲动，是这一年里最明亮的喘息。</p>
+          <p class="line">谢谢你把平凡时光，过成闪闪发光的回忆。谢谢你让我知道，生活不只是赶路，还有一起看风景的人。新的一年，愿我们继续吃香喝辣，体重随缘，快乐加倍！愿你的每一天，都有好吃的饭、好笑的事、好聊的人。</p>
+
+          <p class="line no-indent" style="font-weight:bold; margin-top:30px;">🕊️ 谢谢你，好久不见的你</p>
+          <p class="line">虽然对话框很久没亮起，但每次看到老照片、听到某首歌、路过某个地方，总会想起你。想起我们一起上课、一起翘课、一起在操场上聊到深夜的日子。那时候的我们，以为未来很远，以为分别还早。</p>
+          <p class="line">现在，我们在不同的城市，过着不同的生活。不常联系，不代表忘记；各自忙碌，却依然牵挂。偶尔刷到你的动态，默默点个赞，心里轻声说：“挺好的，ta还是那个ta。”期待某天重逢，笑着说一句“好久不见”，然后像从前一样，聊到路灯亮起，聊到店家打烊——仿佛时光从未走远，仿佛我们只是昨天才分开。</p>
+
+          <p class="line no-indent" style="font-weight:bold; margin-top:30px;">🌱 谢谢你，新认识的你</p>
+          <p class="line">很高兴在2025的某个转角遇见你——或许是某次活动、一场聚餐，或一次偶然的交谈。那种“投缘”的感觉，让我觉得相识恨晚。和你聊天不用解释太多，相处起来自然舒服。有些人认识很久还是陌生，而你，一出现就像老朋友。</p>
+          <p class="line">新的一年，期待和你一起创造更多故事。去吃你推荐的那家店，去看你说过的那部电影，去聊那些还没聊完的天。慢慢熟悉，慢慢交心，慢慢成为彼此生活里的一束光。</p>
+
+          <p class="line no-indent" style="font-weight:bold; margin-top:30px;">☕ 谢谢你，默默陪伴的“网友”</p>
+          <p class="line">也许我们从未见过面，但你的文字、你的分享、你偶尔的问候，都曾在我刷手机时带来温暖和共鸣。谢谢你在屏幕那端的存在，让这个世界的某个角落，变得不那么陌生。愿我们有机会面基成功，愿你在你的次元里，一直闪闪发光。</p>
+
+          <p class="line no-indent" style="font-weight:bold; margin-top:30px;">✨ 也谢谢你，每一个曾给我力量的人</p>
+          <p class="line">也许我们并不常见，但你的某句话、某个点赞、一次转发，都曾在我低落时悄悄点亮一盏灯。那些看似微小的善意，我都记在心里，变成继续走下去的力气。谢谢你，做我世界里的微光。</p>
+
+          <p class="line no-indent" style="font-weight:bold; margin-top:30px;">💫 写在最后</p>
+          <p class="line">2026年，愿我们继续在各自的世界里发光，也永远做彼此的光。愿你：学业有成，工作顺遂，身体安康，心情晴朗；每一天都有小确幸，每一步都走得坚定又轻盈。</p>
+          <p class="line">愿你想哭就哭，想笑就笑，累了能停下，想走就出发。愿你在成为更好的自己的路上，从不孤单。无论身在何方，请记得——有人在乎你，有人祝福你，有人等你重逢，有人把你写进新年的第一封信里。</p>
+
+          <p class="line no-indent" style="margin-top:30px;">愿友谊长存，愿我们都越来越好。新年快乐，万事胜意。</p>
+
+          <div class="signature line">
+            <div>永远祝福你的 三金</div>
+            <div style="font-size: 16px;">2026年2月 · 冬末</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function applyLineDelays(container) {
+      const lines = container.querySelectorAll('.line');
+      lines.forEach((line, index) => {
+        line.style.animationDelay = `${index * 0.5}s`;
+      });
+    }
+
+    function renderLetter() {
+      letter.innerHTML = getLetterHTML();
+      applyLineDelays(letter);
+      letter.scrollTop = 0;
+    }
+
+    function clearLetter() {
+      letter.innerHTML = '';
+    }
+
+    // 图片降级处理（如果有自定义背景图）
+    function checkImage(url, element, className) {
+      if (!url) return;
+      const img = new Image();
+      img.src = url;
+      img.onerror = function() {
+        element.classList.add(className);
+      };
+    }
+
+    const envelopeBg = window.getComputedStyle(envelope).backgroundImage;
+    if (envelopeBg && envelopeBg !== 'none') {
+      const urlMatch = envelopeBg.match(/url\(["']?([^"')]+)["']?\)/);
+      if (urlMatch && urlMatch[1]) {
+        checkImage(urlMatch[1], envelope, 'no-image-bg');
+      }
+    }
+
+    envelope.addEventListener('click', function(e) {
+      e.stopPropagation();
+      renderLetter();
+      envelope.classList.add('hidden');
+    });
+
+    card.addEventListener('dblclick', function(e) {
+      if (envelope.classList.contains('hidden')) {
+        envelope.classList.remove('hidden');
+        clearLetter();
+      }
+    });
+  })();
+</script>
+
+<!--
+  使用说明：
+  - 信封上文字已改为“TO：我生命中的你们”，点击打开即见润色后的长信。
+  - 如需自定义信封/信纸背景图，请放置 envelope-bg.jpg 和 letter-bg.jpg 在同目录。
+  - 双击卡片可重新显示信封，再次打开动画重播。
+  - 署名“小陈”可自行修改。
+-->
+</body>
+</html>
